@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Genie – Premium Brown</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+    box-sizing:border-box;
+}
+body{
+    margin:0;
+    font-family:"Poppins",system-ui,sans-serif;
+    background:linear-gradient(135deg,#3e2723,#5d4037);
+    min-height:100vh;
+    color:#f3e7dc;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    margin:20px auto;
+    width:100%;
+    max-width:1100px;
+    padding:15px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:20px;
+    z-index:1000;
+    background:#EBD9D1;
+    backdrop-filter: blur(12px);
+    border-radius:50px;
+}
+
+.logo{
+    font-weight:600;
+    font-size:20px;
+    color:#5a2f2f;
+}
+
+.navbar nav a{
+    margin:0 15px;
+    text-decoration:none;
+    color:#8a4f4f;
+    font-weight:600;
+    border-radius:30px;
+    padding:6px 12px;
+    transition:all 0.35s ease;
+}
+
+.navbar nav a:hover{
+    background:rgba(230,182,182,0.45);
+    color:#5a2f2f;
+}
+
+.logout-btn{
+    background:#8a4f4f;
+    color:#fff;
+    padding:8px 18px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.logout-btn:hover{
+    background:#5a2f2f;
+}
+/* ================= CONTAINER ================= */
+.container{
+    width:100%;
+    max-width:860px;
+}
+
+/* ================= MAIN CARD ================= */
+.card{
+    background:#d9cfcf;
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 40px 90px rgba(0,0,0,.65);
+}
+
+.address-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:18px;
+}
+
+/* ================= PROGRESS ================= */
+.progress{
+    display:flex;
+    margin-bottom:34px;
+}
+.step-ind{
+    flex:1;
+    text-align:center;
+    font-size:13px;
+    color:#1a1614;
+}
+.step-ind.active{
+    color:#cb2b2b;
+    font-weight:600;
+}
+.step-ind.done{
+    color:#090908;
+    font-weight:600;
+}
+
+/* ================= FORM STEPS ================= */
+.form-step{display:none;}
+.form-step.active{display:block;}
+
+h2{
+    text-align:center;
+    margin-bottom:32px;
+    color:#2a2a2a;
+}
+
+/* ===== STEP ANIMATION ===== */
+.form-step{
+    display:none;
+    opacity:0;
+    transform:translateX(40px) scale(.98);
+    transition:all .45s cubic-bezier(.4,0,.2,1);
+}
+
+.form-step.active{
+    display:block;
+    opacity:1;
+    transform:translateX(0) scale(1);
+}
+
+/* Slide Back Animation */
+.form-step.slide-back{
+    transform:translateX(-40px) scale(.98);
+}
+
+/* ================= SECTIONS ================= */
+.section{
+    background:#5a3a2c;
+    border-radius:24px;
+    padding:24px;
+    margin-bottom:26px;
+    box-shadow:0 20px 44px rgba(0,0,0,.55);
+}
+
+/* ================= INPUTS (NO BORDER / FRAME) ================= */
+.input{
+    width:100%;
+    padding:16px 20px;
+    border:none;
+    outline:none;
+    border-radius:20px;
+    background:#6b4634;
+    color:#ffffff;
+    font-size:15px;
+
+    /* PREMIUM 3D SHADOW */
+    box-shadow:
+        0 12px 26px rgba(0,0,0,.55),
+        inset 0 1px 1px rgba(255,255,255,.08);
+}
+
+.input::placeholder{
+    color:#e0d2c7;
+}
+
+.input:focus{
+    box-shadow:
+        0 16px 36px rgba(0,0,0,.7),
+        inset 0 1px 1px rgba(255,255,255,.12);
+}
+
+.input.error{
+    box-shadow:
+        0 0 0 2px rgba(227,178,122,.6),
+        0 16px 36px rgba(0,0,0,.7);
+}
+
+/* ================= CHIPS ================= */
+.chips{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:18px;
+}
+
+.chip{
+    padding:16px;
+    border-radius:20px;
+    background:#7a523b;
+    text-align:center;
+    cursor:pointer;
+    font-weight:500;
+    color:#ffffff;
+    box-shadow:0 18px 36px rgba(0,0,0,.6);
+    transition:.25s ease;
+}
+
+.chip:hover{
+    transform:translateY(-4px);
+}
+
+.chip.active{
+    background:linear-gradient(135deg,#e3b27a,#c18b55);
+    color:#3a2618;
+    box-shadow:0 22px 44px rgba(227,178,122,.7);
+}
+
+/* ================= BUTTONS ================= */
+.actions{
+    display:flex;
+    justify-content:space-between;
+    margin-top:38px;
+}
+
+button{
+    padding:16px 44px;
+    border-radius:36px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    font-size:14px;
+}
+
+.back{
+    background:#7a5a46;
+    color:#ffffff;
+}
+
+.next{
+    background:linear-gradient(135deg,#e3b27a,#c18b55);
+    color:#3a2618;
+    box-shadow:0 18px 40px rgba(227,178,122,.65);
+}
+
+/* ================= ERRORS ================= */
+.error-text{
+    margin-top:12px;
+    color:#ffd9a8;
+    font-size:13px;
+    display:none;
+}
+
+/* ================= SUCCESS ================= */
+.success-step.active{
+    display:flex;
+    justify-content:center;
+}
+
+.success-card{
+    background:#5a3a2c;
+    padding:60px 48px;
+    border-radius:40px;
+    text-align:center;
+    max-width:460px;
+    width:100%;
+    box-shadow:0 45px 100px rgba(0,0,0,.75);
+}
+
+.success-ring{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    margin:0 auto 32px;
+    background:radial-gradient(circle at top,#e3b27a,#c18b55);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 50px rgba(227,178,122,.75);
+}
+
+.success-check{
+    font-size:56px;
+    color:#3a2618;
+}
+
+.success-bar{
+    height:6px;
+    background:#7a523b;
+    border-radius:10px;
+    overflow:hidden;
+    margin:30px 0 18px;
+}
+
+.success-bar span{
+    display:block;
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#e3b27a,#c18b55);
+    animation:loadBar 2.3s linear forwards;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes loadBar{
+    from{width:0}
+    to{width:100%}
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:520px){
+    .card{padding:30px}
+    h2{font-size:21px}
+}
+
+.submitted-msg{
+    margin-top:20px;
+    font-weight:600;
+    font-size:16px;
+    color:#e3b27a;
+    opacity:0;
+    transform:scale(.9);
+    animation:submitPop 1.1s ease forwards;
+    animation-delay:1.1s;
+}
+
+@keyframes submitPop{
+    0%{
+        opacity:0;
+        transform:scale(.9);
+    }
+    60%{
+        opacity:1;
+        transform:scale(1.05);
+    }
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+/* ===== Step Box Animation (ADD ONLY) ===== */
+.form-step{
+    animation:none;
+}
+
+.form-step.active{
+    animation:stepBoxIn .45s ease;
+}
+
+@keyframes stepBoxIn{
+    0%{
+        opacity:0;
+        transform:translateY(20px) scale(.97);
+    }
+    70%{
+        opacity:1;
+        transform:translateY(-4px) scale(1.02);
+    }
+    100%{
+        transform:translateY(0) scale(1);
+    }
+}
+
+</style>
+</head>
+
+<body>
+<header class="navbar">
+    <div class="logo">𐙚GiftEra</div>
+
+    <nav>
+        <a href="/home">Home</a>
+    </nav>
+
+    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+</header>
+<div style="display:flex; justify-content:center; padding:40px 20px;">
+    <div class="container">
+        <div class="card">
+<div class="progress">
+    <div class="step-ind active">Basics</div>
+    <div class="step-ind">Interests</div>
+    <div class="step-ind">Occasion</div>
+    <div class="step-ind">Budget</div>
+</div>
+<form method="POST" action="/gift_form">
+
+<!-- Hidden Fields (VERY IMPORTANT) -->
+<input type="hidden" name="gender" id="genderField">
+<input type="hidden" name="interest" id="interestField">
+<input type="hidden" name="occasion" id="occasionField">
+<input type="hidden" name="budget" id="budgetField">
+<input type="hidden" name="type" id="giftTypeField">
+
+<!-- STEP 1 -->
+<div class="form-step active">
+<h2>Tell us about them</h2>
+
+<div class="section">
+    <input class="input" id="name" name="name" placeholder="Receiver Name">
+</div>
+
+<div class="section">
+    <input class="input" id="age" name="age" type="number" placeholder="Receiver Age">
+</div>
+
+<div class="section">
+    <p><strong>Gender</strong></p>
+    <div class="chips" id="gender">
+        <div class="chip">Female</div>
+        <div class="chip">Male</div>
+    </div>
+</div>
+
+<div class="section">
+    <input class="input" id="relationInput" name="relationship" placeholder="Relation">
+</div>
+
+<div class="section">
+    <p><strong>Gift Type</strong></p>
+    <div class="chips" id="giftType">
+        <div class="chip">Customize by Me</div>
+        <div class="chip">Surprises also for Me</div>
+    </div>
+</div>
+
+<div class="section">
+    <p><strong>Address</strong></p>
+
+    <div class="address-row">
+        <input class="input" id="street" name="street" placeholder="Street Address">
+        <input class="input" id="area" name="area" placeholder="Area / Locality">
+        <input class="input" id="landmark" name="landmark" placeholder="Landmark">
+    </div>
+
+    <div class="address-row" style="margin-top:18px">
+        <input class="input" id="city" name="city" placeholder="City">
+        <input class="input" id="state" name="state" placeholder="State">
+        <input 
+    class="input" 
+    id="pincode" 
+    name="pincode" 
+    placeholder="Pincode"
+    type="text"
+    inputmode="numeric"
+    pattern="[0-9]{6}"
+    maxlength="6"
+    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+>
+    </div>
+</div>
+
+<div class="actions">
+    <span></span>
+    <button type="button" class="next" onclick="nextStep()">Continue</button>
+</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="form-step">
+<h2>Interests</h2>
+
+<div class="section">
+    <div class="chips" id="interests">
+        <div class="chip">Music</div>
+        <div class="chip">Travel</div>
+        <div class="chip">Fitness</div>
+        <div class="chip">Fashion</div>
+        <div class="chip">Technology</div>
+    </div>
+</div>
+
+<div class="section">
+    <input class="input" id="interestOther" placeholder="Other interest">
+    <div class="error-text" id="errInterests">Select or type interest</div>
+</div>
+
+<div class="actions">
+    <button type="button" class="back" onclick="prevStep()">Back</button>
+    <button type="button" class="next" onclick="nextStep()">Continue</button>
+</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="form-step">
+<h2>Occasion</h2>
+
+<div class="section">
+    <div class="chips" id="occasion">
+        <div class="chip">Birthday</div>
+        <div class="chip">Anniversary</div>
+        <div class="chip">Valentine's Day</div>
+    </div>
+</div>
+
+<div class="section">
+    <input class="input" id="occasionOther" placeholder="Other occasion">
+    <div class="error-text" id="errOccasion">Select occasion</div>
+</div>
+
+<div class="actions">
+    <button type="button" class="back" onclick="prevStep()">Back</button>
+    <button type="button" class="next" onclick="nextStep()">Continue</button>
+</div>
+</div>
+
+<!-- STEP 4 -->
+<div class="form-step">
+<h2>Budget</h2>
+
+<div class="section">
+    <div class="chips" id="budget">
+        <div class="chip">₹500 – ₹1,000</div>
+        <div class="chip">₹1,000 – ₹3,000</div>
+        <div class="chip">₹3,000 – ₹5,000</div>
+        <div class="chip">₹5,000+</div>
+    </div>
+    <div class="error-text" id="errBudget">Select budget</div>
+</div>
+
+<div class="actions">
+    <button type="button" class="back" onclick="prevStep()">Back</button>
+    <button type="button" class="next" onclick="submitForm()">Submit</button>
+</div>
+</div>
+
+<!-- SUCCESS -->
+<div class="form-step success-step">
+    <div class="success-card">
+        <div id="summary" style="text-align:left; margin-bottom:30px; font-size:14px; line-height:1.8">
+    <h3 style="text-align:center; color:#e3b27a; margin-bottom:16px">
+        Your Selections
+    </h3>
+
+    <div><strong>Name:</strong> <span id="sName"></span></div>
+    <div><strong>Age:</strong> <span id="sAge"></span></div>
+    <div><strong>Gender:</strong> <span id="sGender"></span></div>
+    <div><strong>Relation:</strong> <span id="sRelation"></span></div>
+    <div><strong>Gift Type:</strong> <span id="sGiftType"></span></div>
+
+    <hr style="border:0; border-top:1px solid #7a523b; margin:14px 0">
+
+    <div><strong>Address:</strong>
+        <span id="sAddress"></span>
+    </div>
+
+    <div><strong>Interests:</strong> <span id="sInterests"></span></div>
+    <div><strong>Occasion:</strong> <span id="sOccasion"></span></div>
+    <div><strong>Budget:</strong> <span id="sBudget"></span></div>
+</div>
+        <div class="success-ring"><span class="success-check">✓</span></div>
+        <h2>Perfect Choice!</h2>
+        <p>We’re curating something special for you</p>
+        <div class="success-bar"><span></span></div>
+        <div class="submitted-msg" id="submittedMsg">
+    Submitted Successfully ✨
+</div>
+        <small>Redirecting securely…</small>
+    </div>
+</div>
+
+</form>
+</div>
+</div>
+<script>
+
+let step = 0;
+const steps = document.querySelectorAll(".form-step");
+const indicators = document.querySelectorAll(".step-ind");
+const form = document.querySelector("form");
+
+const TOTAL_STEPS = indicators.length; // 4 real steps
+
+/* ================= CHIP HANDLER ================= */
+function chip(parent, single, hiddenField){
+
+    document.querySelectorAll(parent + " .chip").forEach(c=>{
+
+        c.addEventListener("click", function(){
+
+            if(single){
+                document.querySelectorAll(parent + " .chip")
+                .forEach(x=>x.classList.remove("active"));
+            }
+
+            this.classList.toggle("active");
+
+            const selected = [...document.querySelectorAll(parent + " .chip.active")]
+                .map(x=>x.textContent.trim());
+
+            if(hiddenField){
+                document.getElementById(hiddenField).value =
+                    selected.join(", ");
+            }
+        });
+
+    });
+}
+
+chip("#gender", true, "genderField");
+chip("#giftType", true, "giftTypeField");
+chip("#budget", true, "budgetField");
+chip("#interests", false, "interestField");
+chip("#occasion", true, "occasionField");
+
+/* ================= NEXT STEP ================= */
+function nextStep(){
+
+    if(!validate()) return;
+
+    if(step < TOTAL_STEPS - 1){
+
+        steps[step].classList.remove("active");
+        indicators[step].classList.remove("active");
+        indicators[step].classList.add("done");
+
+        step++;
+
+        steps[step].classList.add("active");
+        indicators[step].classList.add("active");
+    }
+}
+
+/* ================= PREVIOUS STEP ================= */
+function prevStep(){
+
+    if(step > 0){
+
+        steps[step].classList.remove("active");
+        indicators[step].classList.remove("active");
+
+        step--;
+
+        steps[step].classList.add("active");
+        indicators[step].classList.add("active");
+    }
+}
+
+/* ================= VALIDATION ================= */
+function validate(){
+
+    /* ================= STEP 0 ================= */
+    if(step === 0){
+
+        let name = document.getElementById("name").value.trim();
+        let ageValue = document.getElementById("age").value.trim();
+        let age = parseInt(ageValue);
+
+        // Required: Name
+        if(!name) return false;
+
+        // Required: Valid Age
+        if(!ageValue || isNaN(age) || age <= 0 || age > 120)
+            return false;
+
+        // Required: Gender
+        if(!document.querySelector("#gender .active"))
+            return false;
+
+        // Required: Gift Type
+        if(!document.querySelector("#giftType .active"))
+            return false;
+    }
+
+    /* ================= STEP 1 ================= */
+    if(step === 1){
+
+        const chips = [...document.querySelectorAll("#interests .chip.active")]
+            .map(x=>x.textContent.trim());
+
+        const typed = document.getElementById("interestOther").value.trim();
+
+        if(chips.length === 0 && !typed)
+            return false;
+
+        document.getElementById("interestField").value =
+            [...chips, typed].filter(Boolean).join(", ");
+    }
+
+    /* ================= STEP 2 ================= */
+    if(step === 2){
+
+        const chips = [...document.querySelectorAll("#occasion .chip.active")]
+            .map(x=>x.textContent.trim());
+
+        const typed = document.getElementById("occasionOther").value.trim();
+
+        if(chips.length === 0 && !typed)
+            return false;
+
+        document.getElementById("occasionField").value =
+            [...chips, typed].filter(Boolean).join(", ");
+    }
+
+    /* ================= STEP 3 ================= */
+    if(step === 3){
+
+        if(!document.querySelector("#budget .active"))
+            return false;
+    }
+
+    return true;
+}
+
+
+/* ================= FINAL SUBMIT ================= */
+function submitForm(){
+
+    if(!validate()) return;
+
+    // Fill summary
+    document.getElementById("sName").innerText =
+        document.getElementById("name").value;
+
+    document.getElementById("sAge").innerText =
+        document.getElementById("age").value;
+
+    document.getElementById("sGender").innerText =
+        document.getElementById("genderField").value;
+
+    document.getElementById("sRelation").innerText =
+        document.getElementById("relationInput").value;
+
+    document.getElementById("sGiftType").innerText =
+        document.getElementById("giftTypeField").value;
+
+    document.getElementById("sAddress").innerText =
+        [
+            document.getElementById("street").value,
+            document.getElementById("area").value,
+            document.getElementById("landmark").value,
+            document.getElementById("city").value,
+            document.getElementById("state").value,
+            document.getElementById("pincode").value
+        ].filter(Boolean).join(", ");
+
+    document.getElementById("sInterests").innerText =
+        document.getElementById("interestField").value;
+
+    document.getElementById("sOccasion").innerText =
+        document.getElementById("occasionField").value;
+
+    document.getElementById("sBudget").innerText =
+        document.getElementById("budgetField").value;
+
+    // Show success step
+    steps[step].classList.remove("active");
+    steps[4].classList.add("active");
+
+    // After animation submit form normally
+    setTimeout(()=>{
+        form.submit();
+    },1500);
+}
+
+</script>
+
+</body>
+</html>

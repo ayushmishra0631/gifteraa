@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giftera Intro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  height:100%;
+  width:100%;
+  overflow:hidden;
+  font-family:'Playfair Display', serif;
+  background:linear-gradient(135deg,#1a0f0a,#3e2723,#5d4037);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Wrapper */
+.intro{
+  text-align:center;
+  animation:fadeIn 2s ease forwards;
+}
+
+/* Logo Text */
+.logo{
+  font-size:clamp(40px, 8vw, 90px);
+  letter-spacing:6px;
+  color:#f5e6d3;
+  position:relative;
+  opacity:0;
+  transform:scale(.8);
+  animation:logoReveal 2s ease forwards;
+}
+
+/* Gold underline */
+.logo::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:-15px;
+  width:0%;
+  height:3px;
+  background:linear-gradient(to right,#c6a75e,#f5e6d3,#c6a75e);
+  animation:lineExpand 2s ease forwards;
+  animation-delay:1s;
+}
+
+/* Animations */
+@keyframes logoReveal{
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes lineExpand{
+  to{
+    width:60%;
+  }
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* Subtext */
+.tagline{
+  margin-top:30px;
+  font-size:clamp(14px, 2vw, 20px);
+  color:#e0c3a1;
+  opacity:0;
+  letter-spacing:2px;
+  animation:fadeTag 2s ease forwards;
+  animation-delay:1.5s;
+}
+
+@keyframes fadeTag{
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+  <div class="logo"> 𐙚GiftEra</div>
+  <div class="tagline">Premium Personalized Gifting</div>
+</div>
+
+<script>
+setTimeout(()=>
+{window.location.href = "/intro-done"; // Change to your next page
+},3000);
+</script>
+
+</body>
+</html>

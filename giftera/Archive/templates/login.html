@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login Page</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f6e6dc, #edd2c3, #e4bfb0);
+  color: #8b5e4f;
+  padding-top: 90px;
+  overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px clamp(20px,6vw,80px);
+  background: rgba(245, 220, 210, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(139, 94, 79, 0.2);
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: #a47160;
+  text-decoration: none;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main-wrapper {
+  min-height: calc(100vh - 90px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+/* ===== LOGIN CARD ===== */
+.container-box {
+  display: flex;
+  width: 900px;
+  max-width: 100%;
+  background: #fff5ef;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(139, 94, 79, 0.2);
+  overflow: hidden;
+}
+
+/* LEFT IMAGE */
+.left {
+  flex: 1;
+  background: linear-gradient(160deg, #d7a189, #c48a72);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.shoe {
+  width: 280px;
+  filter: drop-shadow(0 10px 20px rgba(196, 138, 114, 0.3));
+  animation: floatShoe 5s ease-in-out infinite;
+}
+
+@keyframes floatShoe {
+  0% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-15px) rotate(6deg); }
+  100% { transform: translateY(0) rotate(-6deg); }
+}
+
+/* RIGHT FORM */
+.right {
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-box {
+  width: 100%;
+  max-width: 320px;
+  background: linear-gradient(160deg, #e6b8a2, #d7a189);
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(139, 94, 79, 0.15);
+}
+
+/* LOGO */
+.nike-small-logo {
+  width: 100px;
+  margin-bottom: 25px;
+  filter: sepia(30%) saturate(110%);
+}
+
+/* FORM ELEMENTS */
+label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #7a4f45;
+  margin-bottom: 6px;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid #e2c1b5;
+  font-size: 15px;
+  background: #fffaf7;
+  color: #5a3e36;
+  transition: 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #c48a72;
+  box-shadow: 0 0 8px rgba(196, 138, 114, 0.3);
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #c48a72, #b3745c);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(179, 116, 92, 0.4);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container-box {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" >𐙚GiftEra</a>
+  <a class="logo" href="/home">home</a>
+</header>
+
+<div class="main-wrapper">
+  <div class="container-box">
+
+    <!-- LEFT SIDE IMAGE -->
+    <div class="left">
+      <img class="shoe"
+        src="https://i.pinimg.com/736x/22/96/41/2296419cb56136f45ba9ab70a60b2748.jpg" alt="Shoe">
+    </div>
+
+    <!-- RIGHT SIDE LOGIN -->
+    <div class="right">
+      <div class="form-box">
+        <img class="nike-small-logo"
+          src="https://i.pinimg.com/736x/43/20/0a/43200a799995133029de2b523dd0bdf6.jpg" alt="Logo">
+
+        <form autocomplete="off" method="POST" action="/login">
+          <label>Name</label>
+          <input type="text" name="name" placeholder="Enter your name" required>
+
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Enter your password" required>
+
+          <button type="submit">Login</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Details</title>
+
+<style>
+
+/* ===== Upload Box ===== */
+.upload-box{
+    background:#6b4634;
+    border-radius:18px;
+    padding:24px;
+    text-align:center;
+    color:#fff;
+    cursor:pointer;
+    transition:.3s ease;
+    margin-bottom:16px;
+    transform:scale(1);
+}
+
+.upload-box:hover{
+    transform:scale(1.03);
+}
+
+.upload-box.dragging{
+    transform:scale(1.05);
+}
+
+.upload-box.uploaded{
+    animation:uploadPop .4s ease;
+}
+
+@keyframes uploadPop{
+    0%{transform:scale(.9);}
+    60%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+    /* ===== Step Fade Animation ===== */
+.form-step{
+    display:none;
+    opacity:0;
+    transform:translateY(10px);
+    transition:all .35s ease;
+}
+.form-step.active{
+    display:block;
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ===== Loading Text Animation ===== */
+.loading-text{
+    margin-top:12px;
+    font-size:15px;
+    letter-spacing:.5px;
+    animation:pulse 1.2s infinite;
+}
+@keyframes pulse{
+    0%{opacity:.4}
+    50%{opacity:1}
+    100%{opacity:.4}
+}
+
+/* ===== Success Pop Animation ===== */
+.success-pop{
+    animation:popIn .5s ease forwards;
+}
+@keyframes popIn{
+    0%{transform:scale(.7);opacity:0}
+    70%{transform:scale(1.05)}
+    100%{transform:scale(1);opacity:1}
+}
+
+/* ================= GLOBAL ================= */
+*{
+    box-sizing:border-box;
+}
+body{
+    margin:0;
+    font-family:Poppins,system-ui,sans-serif;
+    background:linear-gradient(135deg,#3e2723,#5d4037);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+/* ===== NAVBAR PERFECT MOBILE SAFE ===== */
+.navbar{
+    margin:20px auto;
+    width:95%;
+    max-width:1100px;
+    padding:12px 20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap; /* IMPORTANT */
+
+    position:sticky;
+    top:20px;
+    z-index:1000;
+
+    background:#EBD9D1;
+    backdrop-filter: blur(12px);
+    border-radius:50px;
+}
+
+/* Logo */
+.logo{
+    font-weight:600;
+    font-size:18px;
+    color:#5a2f2f;
+}
+
+/* Nav links */
+.navbar nav{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap; /* prevents overflow */
+}
+
+.navbar nav a{
+    text-decoration:none;
+    color:#8a4f4f;
+    font-weight:600;
+    padding:6px 12px;
+    border-radius:30px;
+    white-space:nowrap;
+}
+
+/* Logout */
+.logout-btn{
+    background:#8a4f4f;
+    color:#fff;
+    padding:7px 16px;
+    border-radius:30px;
+    text-decoration:none;
+}
+
+/* ===== MOBILE FIX ===== */
+@media(max-width:600px){
+
+    .navbar{
+        width:92%;
+        padding:14px;
+        border-radius:30px;
+    }
+
+    .navbar nav{
+        width:100%;
+        justify-content:center;
+        margin-top:8px;
+    }
+
+    .logout-btn{
+        margin-top:8px;
+        width:100%;
+        text-align:center;
+    }
+}
+/* ===== CENTER FORM BELOW NAV ===== */
+.page-wrapper{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px 60px;
+}
+
+
+/* ================= CONTAINER ================= */
+.container{
+    width:100%;
+    max-width:860px;
+}
+
+/* ================= CARD ================= */
+.card{
+    background:#cfc7c2;
+    border-radius:32px;
+    padding:32px;
+    box-shadow:0 50px 110px rgba(0,0,0,.6);
+}
+
+/* ================= PROGRESS ================= */
+.progress{
+    display:flex;
+    gap:10px;
+    margin-bottom:28px;
+}
+.step-ind{
+    flex:1;
+    padding:10px 6px;
+    text-align:center;
+    border-radius:30px;
+    font-size:13px;
+    background:#9e8f87;
+    color:#3a2618;
+   
+}
+.step-ind.active{
+    background:linear-gradient(135deg,#e3b27a,#f1d7b6);
+    font-weight:600;
+}
+
+/* ================= FORM STEPS ================= */
+.form-step{
+    display:none;
+}
+.form-step.active{
+    display:block;
+}
+
+/* ================= HEADINGS ================= */
+h2{
+    text-align:center;
+    margin-bottom:24px;
+    margin-top:0;
+}
+
+/* ================= INPUTS ================= */
+.field{
+    margin-bottom:16px;
+}
+.input{
+    width:100%;
+    height:46px;
+    padding:12px 16px;
+    border:none;
+    border-radius:16px;
+    background:#6b4634;
+    color:#fff;
+    font-size:14.5px;
+    outline:none;
+    margin-bottom:14px;
+}
+.input::placeholder{
+    color:#e0d2c7;
+}
+
+/* ================= CHIPS ================= */
+.chips{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:14px;
+    margin-bottom:16px;
+}
+.chip{
+    padding:14px;
+    border-radius:20px;
+    background:#7a523b;
+    text-align:center;
+    cursor:pointer;
+    color:#fff;
+    user-select:none;
+    transition:.2s;
+}
+.chip.active{
+    background:linear-gradient(135deg,#e3b27a,#c18b55);
+    color:#3a2618;
+    font-weight:600;
+}
+
+/* ================= ACTION BUTTONS ================= */
+.actions{
+    display:flex;
+    gap:14px;
+    margin-top:24px;
+}
+button{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:36px;
+    font-weight:600;
+    cursor:pointer;
+    font-size:15px;
+}
+.back{
+    background:#7a5a46;
+    color:#fff;
+}
+.next{
+    background:linear-gradient(135deg,#e3b27a,#c18b55);
+    color:#3a2618;
+}
+
+/* ================= REVIEW ================= */
+.review-box{
+    background:#6b4634;
+    border-radius:22px;
+    padding:20px;
+    line-height:1.7;
+    color:#fff;
+    font-size:14.5px;
+}
+
+/* ================= LOADER ================= */
+.loader{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:6px solid #e3b27a;
+    border-top-color:#3a2618;
+    animation:spin 1s linear infinite;
+    margin:0 auto 20px;
+}
+@keyframes spin{
+    to{transform:rotate(360deg)}
+}
+
+/* ================= SUCCESS ================= */
+.success-card{
+    background:#5a3a2c;
+    padding:48px 32px;
+    border-radius:40px;
+    text-align:center;
+    color:#fff;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:600px){
+    .card{
+        padding:24px 20px;
+    }
+    .chips{
+        grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<header class="navbar">
+    <div class="logo">𐙚GiftEra</div>
+    <nav>
+        <a href="/home">Home</a>
+    </nav>
+    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+</header>
+
+<div class="page-wrapper">
+
+<div class="container">
+<div class="card">
+
+<div class="progress">
+    <div class="step-ind active">Basics</div>
+    <div class="step-ind">Interests</div>
+    <div class="step-ind">Occasion</div>
+    <div class="step-ind">Special Message</div>
+    <div class="step-ind">Review</div>
+</div>
+
+<form method="POST" action="/website_form" enctype="multipart/form-data">
+
+
+<input type="hidden" name="gender" id="genderField">
+<input type="hidden" name="interest" id="interestField">
+<input type="hidden" name="occasion" id="occasionField">
+
+<!-- STEP 1 -->
+<div class="form-step active">
+<h2>Tell us about them</h2>
+
+<input class="input" name="name" id="nameInput" placeholder="Receiver Name">
+<input class="input" name="age" id="ageInput" type="number" placeholder="Age">
+
+<div class="chips" id="gender">
+    <div class="chip">Female</div>
+    <div class="chip">Male</div>
+</div>
+
+<input class="input" name="relationship" id="relationInput" placeholder="Relation">
+
+<h3 style="margin:10px 0 14px 0;">Website Type</h3>
+
+<div class="chips" id="websiteType">
+    <div class="chip">Without Photo</div>
+    <div class="chip">With Photo</div>
+</div>
+
+<input type="hidden" id="websiteTypeField" name="website_type">
+
+<div class="actions">
+    <button type="button" class="next" onclick="nextStep()">Continue</button>
+</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="form-step">
+<h2>Interests</h2>
+
+<div class="chips" id="interests">
+    <div class="chip">Music</div>
+    <div class="chip">Travel</div>
+    <div class="chip">Fitness</div>
+    <div class="chip">Fashion</div>
+    <div class="chip">Technology</div>
+</div>
+
+<input class="input" id="interestOther" placeholder="Other interest">
+
+<div class="actions">
+    <button type="button" class="back" onclick="prevStep()">Back</button>
+    <button type="button" class="next" onclick="nextStep()">Continue</button>
+</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="form-step">
+<h2>Occasion</h2>
+
+<div class="chips" id="occasion">
+    <div class="chip">Birthday</div>
+    <div class="chip">Anniversary</div>
+    <div class="chip">Valentine's Day</div>
+</div>
+
+<input class="input" id="occasionOther" placeholder="Other occasion">
+
+<div class="actions">
+    <button type="button" class="back" onclick="prevStep()">Back</button>
+    <button type="button" class="next" onclick="nextStep()">Next</button>
+</div>
+</div>
+
+<!-- STEP 4 -->
+<div class="form-step">
+<h2>Express Your Feelings</h2>
+
+<textarea class="input" id="specialMessage" name="special_message"
+placeholder="Write your special message here..."
+style="height:120px; resize:none;"></textarea>
+
+<div class="actions">
+    <button type="button" class="back" onclick="prevStep()">Back</button>
+    <button type="button" class="next" onclick="showReview()">Review</button>
+</div>
+</div>
+
+<!-- PHOTO STEP (Dynamic) -->
+<div class="form-step" id="photoStep">
+<h2>Upload Photos</h2>
+
+<input class="input" type="number" id="photoCount"
+placeholder="Enter number of photos">
+
+<div id="photoUploadContainer"></div>
+
+<div class="actions">
+    <button type="button" class="back" onclick="prevStep()">Back</button>
+    <button type="button" class="next" onclick="validatePhotoStep()">Continue</button>
+</div>
+</div>
+
+<!-- STEP 5 -->
+<div class="form-step">
+<h2>Review Details</h2>
+<div class="review-box" id="reviewBox"></div>
+
+<div class="actions">
+    <button type="button" class="back" onclick="prevStep()">Back</button>
+    <button type="button" class="next" onclick="submitForm()">Submit</button>
+</div>
+</div>
+
+<!-- STEP 6 -->
+<div class="form-step">
+<div class="success-card" id="successCard">
+    <div class="loader"></div>
+    <h2>Processing Order</h2>
+</div>
+</div>
+
+</form>
+</div>
+</div>
+
+<script>
+let step = 0;
+const steps = document.querySelectorAll(".form-step");
+const indicators = document.querySelectorAll(".step-ind");
+
+function chip(id, single, hidden){
+
+    document.querySelectorAll(id+" .chip").forEach(c=>{
+        c.onclick = ()=>{
+
+            if(single){
+                document.querySelectorAll(id+" .chip")
+                .forEach(x=>x.classList.remove("active"));
+            }
+
+            c.classList.toggle("active");
+
+            let selected = [...document.querySelectorAll(id+" .chip.active")]
+                .map(x=>x.innerText);
+
+            let typedInput = "";
+
+            if(id === "#interests"){
+                typedInput = document.getElementById("interestOther").value.trim();
+            }
+
+            if(id === "#occasion"){
+                typedInput = document.getElementById("occasionOther").value.trim();
+            }
+
+            if(typedInput){
+                selected.push(typedInput);
+            }
+
+            document.getElementById(hidden).value = selected.join(", ");
+        }
+    });
+}
+
+chip("#gender", true, "genderField");
+chip("#interests", false, "interestField");
+chip("#occasion", true, "occasionField");
+chip("#websiteType", true, "websiteTypeField");
+
+document.getElementById("photoCount").addEventListener("input", function(){
+
+    const photoUploadContainer = document.getElementById("photoUploadContainer");
+    photoUploadContainer.innerHTML = "";
+
+    let count = parseInt(this.value);
+
+    if(count > 0){
+        for(let i=1; i<=count; i++){
+
+            let box = document.createElement("div");
+            box.className = "upload-box";
+            box.innerHTML = `
+                <p>Drag & Drop Photo ${i} or Click</p>
+                <input type="file" name="image" accept="image/*" hidden required>
+
+
+                <img class="preview-img" style="display:none; margin-top:10px; max-width:100%; border-radius:12px;">
+            `;
+
+            let fileInput = box.querySelector("input");
+            let preview = box.querySelector(".preview-img");
+
+            box.addEventListener("click", ()=> fileInput.click());
+
+            box.addEventListener("dragover", (e)=>{
+                e.preventDefault();
+                box.classList.add("dragging");
+            });
+
+            box.addEventListener("dragleave", ()=>{
+                box.classList.remove("dragging");
+            });
+
+            box.addEventListener("drop", (e)=>{
+                e.preventDefault();
+                box.classList.remove("dragging");
+                fileInput.files = e.dataTransfer.files;
+                showPreview(fileInput, preview);
+            });
+
+            fileInput.addEventListener("change", ()=>{
+                showPreview(fileInput, preview);
+            });
+
+            photoUploadContainer.appendChild(box);
+        }
+    }
+});
+
+function showPreview(input, preview){
+
+    if(input.files && input.files[0]){
+        let reader = new FileReader();
+
+        reader.onload = function(e){
+            preview.src = e.target.result;
+            preview.style.display = "block";
+            preview.parentElement.classList.add("uploaded");
+        }
+
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+document.getElementById("interestOther").addEventListener("input", function(){
+
+    let chips = [...document.querySelectorAll("#interests .chip.active")]
+        .map(x=>x.innerText);
+
+    let typed = this.value.trim();
+
+    if(typed){
+        chips.push(typed);
+    }
+
+    document.getElementById("interestField").value = chips.join(", ");
+});
+
+document.getElementById("occasionOther").addEventListener("input", function(){
+
+    let chips = [...document.querySelectorAll("#occasion .chip.active")]
+        .map(x=>x.innerText);
+
+    let typed = this.value.trim();
+
+    if(typed){
+        chips.push(typed);
+    }
+
+    document.getElementById("occasionField").value = chips.join(", ");
+});
+
+
+function prevStep(){
+    steps[step].classList.remove("active");
+
+    if(indicators[step]){
+        indicators[step].classList.remove("active");
+    }
+
+    step--;
+
+    steps[step].classList.add("active");
+
+    if(indicators[step]){
+        indicators[step].classList.add("active");
+    }
+}
+
+function showReview(){
+
+    if(!validateCurrentStep()) return;
+
+    steps[step].classList.remove("active");
+    if(indicators[step]){
+        indicators[step].classList.remove("active");
+    }
+
+    if(websiteTypeField.value === "With Photo"){
+        // Go to Photo Step normally
+        step++;
+        steps[step].classList.add("active");
+    } else {
+        // Skip Photo Step and go directly to Review
+        step += 2;
+        steps[step].classList.add("active");
+        generateReview();
+        return;
+    }
+
+    if(indicators[step]){
+        indicators[step].classList.add("active");
+    }
+}
+
+function validatePhotoStep(){
+
+    const photoCountInput = document.getElementById("photoCount");
+    const photoUploadContainer = document.getElementById("photoUploadContainer");
+
+    if(!photoCountInput.value || photoCountInput.value <= 0){
+        alert("Please enter number of photos");
+        return;
+    }
+
+    let boxes = photoUploadContainer.querySelectorAll(".upload-box");
+
+    for(let box of boxes){
+        let input = box.querySelector("input");
+        if(!input.files.length){
+            alert("Please upload all photos");
+            return;
+        }
+    }
+
+    // ✅ Move to Review Step Properly
+    steps[step].classList.remove("active");
+    if(indicators[step]){
+        indicators[step].classList.remove("active");
+    }
+
+    step++;
+    steps[step].classList.add("active");
+
+    if(indicators[step]){
+        indicators[step].classList.add("active");
+    }
+
+    generateReview();
+}
+
+function generateReview(){
+
+    const reviewBox = document.getElementById("reviewBox");
+
+    reviewBox.innerHTML = `
+    <b>Name:</b> ${document.getElementById("nameInput").value}<br>
+    <b>Age:</b> ${document.getElementById("ageInput").value}<br>
+    <b>Gender:</b> ${document.getElementById("genderField").value}<br>
+    <b>Relation:</b> ${document.getElementById("relationInput").value}<br>
+    <b>Website Type:</b> ${document.getElementById("websiteTypeField").value}<br>
+    <b>Interests:</b> ${document.getElementById("interestField").value}<br>
+    <b>Occasion:</b> ${document.getElementById("occasionField").value}<br>
+    <b>Special Message:</b> ${document.getElementById("specialMessage").value || "—"}
+    `;
+}
+
+function validateCurrentStep(){
+
+    // STEP 2 - Interests (either chip OR typed)
+    if(step === 1){
+
+        const interestValue = document.getElementById("interestField").value.trim();
+        const typedInterest = document.getElementById("interestOther").value.trim();
+
+        if(!interestValue && !typedInterest){
+            alert("Please select OR type at least one interest");
+            return false;
+        }
+
+        return true; // skip default validation
+    }
+
+    // STEP 3 - Occasion (either chip OR typed)
+    if(step === 2){
+
+        const occasionValue = document.getElementById("occasionField").value.trim();
+        const typedOccasion = document.getElementById("occasionOther").value.trim();
+
+        if(!occasionValue && !typedOccasion){
+            alert("Please select OR type an occasion");
+            return false;
+        }
+
+        return true; // skip default validation
+    }
+
+    // STEP 4 - Special Message (optional)
+    if(step === 3){
+        return true;
+    }
+
+    // Default validation for other steps
+    let inputs = steps[step].querySelectorAll("input");
+
+    for(let input of inputs){
+        if(input.type !== "hidden" && !input.value){
+            alert("Please fill all required fields");
+            return false;
+        }
+    }
+
+    return true;
+}
+
+function nextStep(){
+
+    if(!validateCurrentStep()) return;
+
+    steps[step].classList.remove("active");
+
+    if(indicators[step]){
+        indicators[step].classList.remove("active");
+    }
+
+    step++;
+
+    steps[step].classList.add("active");
+
+    if(indicators[step]){
+        indicators[step].classList.add("active");
+    }
+}
+
+function submitForm(){
+
+    // Move to success step visually (no immediate form submit)
+    steps[step].classList.remove("active");
+
+    if(indicators[step]){
+        indicators[step].classList.remove("active");
+    }
+
+    step++;
+    steps[step].classList.add("active");
+
+    // Show loading animation
+    successCard.innerHTML = `
+        <div class="loader"></div>
+        <h2>Loading Your Data</h2>
+        <div class="loading-text">Please wait...</div>
+    `;
+
+    // Submit form after animation finishes
+    setTimeout(()=>{
+        document.querySelector("form").submit();
+    },2000);
+}
+
+</script>
+
+</body>
+</html>

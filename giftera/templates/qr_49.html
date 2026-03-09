@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scan & Pay</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    background:linear-gradient(135deg,#2e1f1a,#4e342e);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    margin:20px auto;
+    width:92%;
+    max-width:1100px;
+    padding:14px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f3e7dc;
+    border-radius:50px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.logo{
+    font-weight:800;
+    font-size:20px;
+    color:#4e342e;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main-content{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+/* ===== QR CARD ===== */
+.qr-box{
+    background:#ffffff;
+    padding:35px 25px;
+    border-radius:28px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.45);
+    max-width:420px;
+    width:100%;
+    text-align:center;
+    transition:0.3s ease;
+}
+
+.qr-box:hover{
+    transform:translateY(-3px);
+}
+
+/* ===== QR IMAGE ===== */
+.qr-box img{
+    width:100%;
+    max-width:280px;
+    height:auto;
+    border-radius:18px;
+    margin-bottom:22px;
+}
+
+/* ===== TEXT ===== */
+.qr-box h2{
+    font-weight:700;
+    color:#4e342e;
+    margin-bottom:10px;
+}
+
+.qr-box p{
+    font-size:15px;
+    color:#666;
+    margin-bottom:12px;
+}
+
+.timer{
+    font-size:14px;
+    color:#8a6e63;
+    margin-top:8px;
+    font-weight:500;
+}
+
+/* ===== MOBILE OPTIMIZATION ===== */
+@media(max-width:768px){
+
+    .navbar{
+        width:95%;
+        padding:12px 20px;
+    }
+
+    .qr-box{
+        padding:28px 18px;
+        border-radius:22px;
+    }
+
+    .qr-box img{
+        max-width:240px;
+    }
+
+    .qr-box h2{
+        font-size:20px;
+    }
+
+    .qr-box p{
+        font-size:14px;
+    }
+}
+
+@media(max-width:480px){
+
+    .qr-box{
+        padding:24px 16px;
+    }
+
+    .qr-box img{
+        max-width:210px;
+    }
+
+    .timer{
+        font-size:13px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">𐙚GiftEra</div>
+</header>
+
+<div class="main-content">
+
+    <div class="qr-box">
+<p>After payment we will reach you:- </p>
+       <img src="/static/uploads/gift.jpg" alt="Qr-49">
+        
+        <h2>Scan & Pay</h2>
+        <h2>₹49</h2>
+        <p>The received payment has been adjusted as per the final order value.</p>
+
+        
+
+        <div class="timer">
+            Redirecting to Home in 
+            <span id="countdown">60</span> seconds... 
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+let timeLeft = 60;
+const countdownEl = document.getElementById("countdown");
+
+const timer = setInterval(()=>{
+    timeLeft--;
+    countdownEl.textContent = timeLeft;
+
+    if(timeLeft <= 0){
+        clearInterval(timer);
+        window.location.href = "/home";
+    }
+},1000);
+
+</script>
+
+</body>
+</html>
